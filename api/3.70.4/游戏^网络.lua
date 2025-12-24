@@ -1,0 +1,90 @@
+--- cat_name = "游戏/网络"
+
+---发送网络消息(lua)
+---* msgID 消息ID
+---* p1 数据1
+---* p2 数据2
+---* p3 数据3
+---* sendStr 字符数据
+---@param msgID integer
+---@param p1 integer
+---@param p2 integer
+---@param p3 integer
+---@param sendStr string
+---```lua
+----- Lua脚本 接收消息
+---function handlerequest(actor, msgID, param1, param2, param3, str)
+---    release_print("-----------------------------")
+---    release_print(msgID)
+---    release_print(param1)
+---    release_print(param2)
+---    release_print(param3)
+---    release_print(str)
+---end
+---
+----- 客户端执行 发送消息
+---SL:SendLuaNetMsg(100, 1, 2, 3, "Hello World, This engine, for Lua!")
+---```
+function SL:SendLuaNetMsg(msgID, p1, p2, p3, sendStr) end
+
+---接收网络消息(lua)
+---* msgID 消息ID
+---* networkCB 接收消息的函数回调
+---* widget 绑定的界面(win)对象， 界面关闭则注销接收回调
+---@param msgID integer
+---@param networkCB function
+---@param widget table
+---```lua
+----- 客户端注册 接收消息
+---local function networkCB(msgID, p1, p2, p3, msgData)
+---SL:Print(msgID, p1, p2, p3, msgData)
+---end
+---SL:RegisterLuaNetMsg(1000, networkCB)
+---
+----- Lua脚本执行
+---sendluamsg(actor, 1000, 1, 2, 3, "我是来自服务器的消息 By Lua")
+---```
+function SL:RegisterLuaNetMsg(msgID, networkCB, widget) end
+
+---发送网络消息(txt)
+---* msgID 消息ID
+---* p1 数据1
+---* p2 数据2
+---* p3 数据3
+---* sendStr 字符数据
+---@param msgID integer
+---@param p1 integer
+---@param p2 integer
+---@param p3 integer
+---@param sendStr string
+---```lua
+----- Lua脚本 接收消息
+---;接收来自客户端的消息号 100
+---[@Message_100]
+---#ACT
+---SENDMSG 0 收到消息，<$PARAM1>, <$PARAM2>, <$PARAM3>, <$CUSTMSGPARAM>
+---
+----- 客户端执行 发送消息
+---SL:SendNetMsg(100, 1, 2, 3, "Hello World, This engine, for TXT!")
+---```
+function SL:SendNetMsg(msgID, p1, p2, p3, sendStr) end
+
+---接收网络消息(txt)
+---* msgID 消息ID
+---* networkCB 接收消息的函数回调
+---* widget 绑定的界面(win)对象， 界面关闭则注销接收回调
+---@param msgID integer
+---@param networkCB function
+---@param widget table
+---```lua
+----- 客户端注册 接收消息
+---local function networkCB(msgID, msgData)
+---SL:Print(msgID)
+---SL:Print(msgData)
+---end
+---SL:RegisterNetMsg(1000, networkCB)
+---
+---TXT脚本执行
+---SENDCUSTMSG 1000 我是来自服务器的消息, By TXT
+---```
+function SL:RegisterNetMsg(msgID, networkCB, widget) end

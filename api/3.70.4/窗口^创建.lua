@@ -1,0 +1,1323 @@
+--- cat_name = "窗口/创建"
+
+---创建窗口控件
+---* ID 控件ID
+---* X 控件位置的横坐标
+---* Y 控件位置的纵坐标
+---* W 控件的宽
+---* H 控件的高
+---* Main 是否隐藏主界面
+---* Last 是否隐藏上一个界面
+---* NV 是否点击时有音效
+---* EscC 是否esc关闭
+---* IsRev 是否pc鼠标经过吞噬，默认true
+---* NpcID 绑定npcid
+---* Type 创建层 0主界面层 1普通面板层 2通知层 默认1<br>仅普通面板时 Main、Last、EscC
+---* enterFunc 鼠标点击回调
+---@param ID integer
+---@param X integer
+---@param Y integer
+---@param W integer
+---@param H integer
+---@param Main boolean
+---@param Last boolean
+---@param NV boolean
+---@param EscC boolean
+---@param IsRev boolean
+---@param NpcID integer
+---@param Type integer
+---@param enterFunc function
+---@return table "成功时返回控件对象，失败时返回空"
+---```tips
+---1. 此接口创建控件只作父控件使用
+---   2. 此控件ID唯一且不可重复
+---```
+---```lua
+---local parent = GUI:Win_Create("GMMain", 0, 0, 0, 0, false, false, true, false, false, false, 1)
+---print(type(parent),parent)
+---```
+---```result
+---236566dcc4145de650fe519e55fabf58
+---```
+function GUI:Win_Create(ID, X, Y, W, H, Main, Last, NV, EscC, IsRev, NpcID, Type, enterFunc) end
+
+---创建图片控件
+---* Parent 父控件对象
+---* ID 控件ID
+---* X 控件位置的横坐标
+---* Y 控件位置的纵坐标
+---* nimg 图片路径
+---@param Parent table
+---@param ID string
+---@param X integer
+---@param Y integer
+---@param nimg string
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local pBg = GUI:Image_Create(testWin, "pBg", 100, 100, "res/public/061201.JPG")
+---print("GUI:Image_Create(Parent,ID,X,Y,nimg)-----",type(pBg),pBg)
+---```
+---```result
+---2699513eb2d0205de672ed7d00dda4b9
+---```
+function GUI:Image_Create(Parent, ID, X, Y, nimg) end
+
+---创建按钮控件
+---* Parent 父控件对象
+---* ID 控件ID
+---* X 控件位置的横坐标
+---* Y 控件位置的纵坐标
+---* nimg 图片路径
+---@param Parent table
+---@param ID string
+---@param X integer
+---@param Y integer
+---@param nimg string
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local Btn = GUI:Button_Create(parent, "BtnOk", 0, 0, "res/public/061101.JPG")
+---```
+---```result
+---b8ca3f01571cfa5ca770197e5cfb9738
+---```
+function GUI:Button_Create(Parent, ID, X, Y, nimg) end
+
+---创建文本控件
+---* Parent 父控件对象
+---* ID 控件ID
+---* X 控件位置的横坐标
+---* Y 控件位置的纵坐标
+---* fontSize 字体大小
+---* fontColor 字体颜色
+---* str 文本
+---@param Parent table
+---@param ID string
+---@param X integer
+---@param Y integer
+---@param fontSize integer
+---@param fontColor string
+---@param str string
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local str = "我的名字" or ""
+---local Text_name = GUI:Text_Create(parent, "Text_name", 0, 0, 16, "#ffffff", str)
+---```
+---```result
+---c37b137e9c85983745543ba14f3af5a3
+---```
+function GUI:Text_Create(Parent, ID, X, Y, fontSize, fontColor, str) end
+
+---创建Bmp文本
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* fontColor 字体颜色,支持传空
+---* str 文本
+---* fontPath 字体文件路径, 例：`"fonts/stfont.fnt"`
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param fontColor string
+---@param str string
+---@param fontPath string
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local str = "我的名字" or ""
+---local Text_name = GUI:BmpText_Create(pBg, "Text_name", 0, 0, "#ffffff", str)
+---print("BmpText_Create(parent, ID, x, y, fontColor, str, fontPath)-----",type(Text_name),Text_name)
+---```
+---```result
+---daeeca36324cd6bc850ed4879becd8af
+---```
+function GUI:BmpText_Create(parent, ID, x, y, fontColor, str, fontPath) end
+
+---创建艺术字文本
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* stringValue 文本内容
+---* charMapFile 艺术字路径
+---* itemWidth 单个字体宽度
+---* itemHeight 单个字体高度
+---* startCharMap 起始字符设置("/")
+---* sheet 字体内容(H5专属)<br>比如图片文字是“+-0123456789”,那这个sheet的值就是"+-0123456789"
+---@param Parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param stringValue string
+---@param charMapFile string
+---@param itemWidth integer
+---@param itemHeight integer
+---@param startCharMap string
+---@param sheet string
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local artPath = "res/public/TextAtlasPicture.png"
+---local Text_name = GUI:TextAtlas_Create(testWin, "Text_name", 200, 200, "2734816", artPath, 19, 25, "0")
+---print("GUI:TextAtlas_Create(parent, ID, x, y, stringValue, charMapFile, itemWidth, itemHeight, startCharMap, sheet)-----",type(Text_name),Text_name)
+---```
+---```result
+---48f29930263883bbd18a194743a4bfe5
+---```
+---```result
+---2b0c939c74e4147ee72a976b03618432
+---```
+function GUI:TextAtlas_Create(parent, ID, x, y, stringValue, charMapFile, itemWidth, itemHeight, startCharMap, sheet) end
+
+---创建富文本
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* str 文本内容
+---* width 富文本控件宽度
+---* fontSize 字体大小
+---* fontColor 字体颜色
+---* vspace 富文本行间距
+---* hyperlinkCB 超链回调函数
+---* defaultFontFace 默认字体
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param str string
+---@param width integer
+---@param fontSize integer
+---@param fontColor string
+---@param vspace integer
+---@param hyperlinkCB function
+---@param defaultFontFace string
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local text ="<font color='#C0C0C0' size='16'>证明：</font>"
+---text = text .."<br>".. "<a href='openwin#boss'><font color = '#ff0000'> 证明： </font> </a>" --链接
+---text = text .."<br>".. "<outline size='2' color='#ff0000' >证明：</outline>" --描边
+---text = text .."<br>".. "<small>证明：</small>" --小
+---text = text .."<br>".. "<big>证明：</big>" --大
+---text = text .."<br>".. "<u>证明：</u>" --下划线
+---text = text .."<br>".. "<i>证明：</i>" --斜体
+---text = text .."<br>".. "<b>证明：</b>" --加粗
+---text = text .."<br>".. "<del>证明：</del>" --中划线
+---text = text .."<br>".. "<shadow size='2' color='#4169E1' offsetWidth='8' offsetHeight='-8' blurRadius='2'>证明：</shadow>" --阴影
+---text = text .."<br>".. "<glow color='#AFEEEE'>证明：</glow>"
+---
+---local returnVal=GUI:RichText_Create(testWin, "richText", 300, 200, "克里斯蒂亚罗波特诸恶法不", 100, 16, "#f8e6c6", 0, function()
+---    -- do something
+---end)
+---print("GUI:RichText_Create(parent, ID, x, y, str, width, fontSize, fontColor, vspace, hyperlinkCB, defaultFontFace)-----",type(returnVal),returnVal)
+---```
+---```result
+---be9b1b4506e80364ffb92b1bbafd8170
+---```
+function GUI:RichText_Create(parent, ID, x, y, str, width, fontSize, fontColor, vspace, hyperlinkCB, defaultFontFace) end
+
+---创建原始富文本
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* str 文本内容
+---* width 富文本控件宽度
+---* fontSize 字体大小
+---* color 字体颜色, 例: "#FFFFFF"
+---* vspace 富文本行间距
+---* hyperlinkCB 超链回调函数
+---* fontPath 字体文件路径
+---* outlineParam 描边参数 <br>outlineSize: 描边大小 <br>outlineColor: 描边颜色 C3B <br> (描边颜色 例 : <br>`SL:ConvertColorFromHexString("#FFFFFF")`)
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param str string
+---@param width integer
+---@param fontSize integer
+---@param color string
+---@param vspace integer
+---@param hyperlinkCB function
+---@param fontPath string
+---@param outlineParam table
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local returnVal=GUI:RichTextFCOLOR_Create(testWin, "rich", 300, 300, "<灼伤：%s几率灼烧目标/FCOLOR=254>\\<每秒燃烧目标5%生命值/FCOLOR=249>", 600, 16, "#28EF01", 5)
+---print("GUI:RichTextFCOLOR_Create(parent, ID, x, y, str, width, fontSize, color, vspace, hyperlinkCB, fontPath, outlineParam)--------",type(returnVal),returnVal)
+---```
+---```result
+---2f70a413b640de1c684a6b8a4e87fa46
+---```
+---```result
+---ca57b45264bde08bf989c80bfa8aa191
+---```
+function GUI:RichTextFCOLOR_Create(parent, ID, x, y, str, width, fontSize, color, vspace, hyperlinkCB, fontPath,
+                                   outlineParam)
+end
+
+---创建自定义组合富文本
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* width 富文本控件最大宽度
+---* vspace 富文本行间距
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param vspace integer
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local returnVal=GUI:RichTextCombine_Create(testWin, "richTxt", 300, 300, 300, 5)
+---print("GUI:RichTextCombine_Create(parent, ID, x, y, width, vspace)--------",type(returnVal),returnVal)
+---```
+---```result
+---5ceeaba5abd866946c6c85572f6ebafc
+---```
+---```lua
+--创建自定义组合富文本cell
+---local elements = {}
+---local element  = GUI:RichTextCombineCell_Create(-1, "show", 0, 0, "TEXT", {
+---    str      = "第一行文本11111",
+---    color    = "#FF0000",
+---    fontSize = 16
+---})
+---table.insert(elements, element)
+---
+---local element = GUI:RichTextCombineCell_Create(-1, "111", 0, 0, "NEWLINE", {})
+---table.insert(elements, element)
+---
+---local element = GUI:RichTextCombineCell_Create(-1, "222", 0, 0, "TEXT", {
+---    str      = "第二行文本222222",
+---    color    = "#00FF00",
+---    fontSize = 16
+---})
+---table.insert(elements, element)
+---
+-----创建自定义组合富文本
+---local richText = GUI:RichTextCombine_Create(GUI:Attach_LeftBottom(), "RichText", 200, 300, 200, 0)
+-----添加自定义富文本cell
+---GUI:RichTextCombine_pushBackElements(richText, elements)
+-----添加cell完毕格式化富文本
+---GUI:RichTextCombine_format(richText)
+-----设置富文本背景颜色
+---GUI:RichText_setBackgroundColor(richText, "#FFFFFF")
+---```
+---```result
+---ef31c418bc8efc1d41975002621bcbc8
+---```
+function GUI:RichTextCombine_Create(parent, ID, x, y, width, vspace) end
+
+---创建自定义组合富文本cell
+---* parent 父节点对象 [RichTextCombine]
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* type cell类型 <br> 文本类型：1或TEXT<br>节点类型：2或NODE<br>换行类型：3 或 NEWLINE
+---* param 额外参数, 参考上面的提示哈:
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param type integer|string
+---@param param table
+---@return table "成功时返回控件对象，失败时返回空"
+---```tips
+---node             = 节点类型必需参数 object 控件对象
+---color            = 颜色值 默认: "#FFFFFF"
+---opacity         = 不透明度 默认: 255
+---str             = 文本内容 string
+---fontSize         = 文本字号 默认: SL:Get_GAME_DATA(DEFAULT_FONT_SIZE)
+---fontPath         = 文本字体路径 默认: "fonts/font2.ttf"
+---outlineColor     = 文本描边颜色 默认: "#000000"
+---outlineSize     = 文本描边大小 默认: 0
+---link             = 文本点击触发传递内容 string
+---```
+---```lua
+-----组合使用，详见“创建自定义组合富文本”
+---local elements  = {}
+---local element   = GUI:RichTextCombineCell_Create(-1, "show", 0, 0, "TEXT", {
+---    str         = "第一行文本11111",
+---    color       = "#FF0000",
+---    fontSize    = 16
+---})
+---table.insert(elements, element)
+---print("GUI:RichTextCombineCell_Create(parent, ID, x, y, type, param)--------",type(element),element)
+---```
+---```result
+---3870a848da1a392b9211446caa622f51
+---```
+function GUI:RichTextCombineCell_Create(parent, ID, x, y, type, param) end
+
+---创建滚动文本
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* width 文本宽度
+---* fontSize 字体大小
+---* fontColor 字体颜色
+---* str 文本内容
+---* scrollTime 滚动时长 (秒)
+---* fontPath 字体文件路径
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param fontSize integer
+---@param fontColor integer
+---@param str string
+---@param scrollTime integer
+---@param fontPath string
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local returnVal=GUI:ScrollText_Create(GUI:Attach_LeftBottom(), "scrollText", 300, 300, 50, 16, "#000000", "这是一串神奇的文本内容",10)
+---print("GUI:ScrollText_Create--------",type(returnVal),returnVal)
+---```
+---```result
+---053d458f6df0398ab18c6adb54c8d8c3
+---```
+function GUI:ScrollText_Create(parent, ID, x, y, width, fontSize, fontColor, str, scrollTime, fontPath) end
+
+---创建节点
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local node = GUI:Node_Create(parent, "node", 0, 0)
+---```
+---```result
+---bda5e3fa86e4e39b023ce99cd6f7d1e4
+---```
+function GUI:Node_Create(parent, ID, x, y) end
+
+---创建Widget
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* width 宽
+---* height 高
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local returnVal=GUI:Widget_Create(parent, "widgetID", 100, 100, 300, 300)
+---print("GUI:Widget_Create(parent, ID, x, y, width, height)--------",type(returnVal),returnVal)
+---```
+---```result
+---872ca070152f0f380d62e32b78edc7ed
+---```
+function GUI:Widget_Create(parent, ID, x, y, width, height) end
+
+---创建物品框
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* setData 配置数据
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param setData table
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local setData  = {}
+---setData.index = 4                     -- 物品Index
+---setData.look  = true                  -- 是否显示tips
+---setData.bgVisible = true              -- 是否显示背景框
+---setData.count = 1                     -- 物品数量
+---setData.color = 225                   -- 颜色ID （0~255）
+-----setData.starLv = false -- 是否显示星级
+-----setData.checkPower = true           -- 是否检查战力从而显示提升小箭头
+-----setData.showModelEffect = true      -- 只显示内观特效不显示背包特效
+-----setData.onlyShowSFX = true          -- 只显示道具特效其它都不显示
+-----setData.noSwallow = true            -- 是否触摸吞噬
+-----setData.noMouseTips = true -- 鼠标移入不显示tips
+-----setData.mouseCheckTimes = 6 -- 鼠标移入检测物品框是否可见时查找父节点层数, 默认6
+-----setData.itemData = table -- 物品数据 ( ！有真实物品数据可直接传, 避免Tips缺漏 )
+---
+---local item = GUI:ItemShow_Create(ui_icon, "item", 0, 0, setData)
+---```
+---```lua
+----- 等同于EquipShow创建
+----- 获取装备位1的装备数据
+---local equipData = SL:Get_EQUIP_DATA(1)
+---if equipData then
+---    local info = {}
+---    info.index = equipData.Index
+---    info.itemData = equipData     -- 传入装备数据
+---    info.look = true
+---    info.bgVisible = true
+---    info.starLv = true
+---    local item = GUI:ItemShow_Create(parent, "item", 0, 0, info)
+---end
+---```
+---```result
+---c21c41055577b48e4a195b8bb07f2e4b
+---```
+---```result
+---feba991fd5c0c3df1d7ddefdebd54468
+---```
+function GUI:ItemShow_Create(parent, ID, x, y, setData) end
+
+---创建物品放入框
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* img 放置框底图资源路径
+---* boxindex 放置框 唯一ID
+---* stdmode 允许传入的StdMode ("*": 所有 、单个用number 、多个用table)
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param img string
+---@param boxindex integer
+---@param stdmode string/number/table
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local returnVal=GUI:ItemBox_Create(parent, "itemBox", 250, 250, "res/public/061101.JPG", 613, 25)
+---print("GUI:ItemBox_Create--------",type(returnVal),returnVal)
+---```
+---```result
+---6215cf0fbfbee5a1cfd468cde60592c7
+---```
+function GUI:ItemBox_Create(parent, ID, x, y, img, boxindex, stdmode) end
+
+---创建复选框
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* nimg 正常图片路径
+---* pimg 选中图片路径
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param nimg string
+---@param pimg string
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local nimg = "res/private/gui_edit/CheckBox_Normal.png"
+---local pimg = "res/private/gui_edit/CheckBox_Press.png"
+---local checkBox = GUI:CheckBox_Create(parent, "checkBox", 0, 0, nimg, pimg)
+---```
+---```result
+---df08e7f8627e4c1265c39815c69ff69e
+---```
+function GUI:CheckBox_Create(parent, ID, x, y, nimg, pimg) end
+
+---创建输入框
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* width 宽度
+---* height 高度
+---* fontSize 字体大小
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@param fontSize integer
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local TextField_input = GUI:TextInput_Create(parent, "TextField_input", 0, 0, 30, 33, 16)
+---```
+---```result
+---7ad7682a295a1a8cc89f2951ee76f03f
+---```
+function GUI:TextInput_Create(parent, ID, x, y, width, height, fontSize) end
+
+---创建滚动条
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* barimg 滚动条背景图片
+---* pbarimg 滚动条图片
+---* nimg 滚动条拖动块图片
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param barimg string
+---@param pbarimg string
+---@param nimg string
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local barimg = "res/private/new_setting/bg_progress.png"
+---local pbarimg = "res/private/new_setting/bg_progress2.png"
+---local nimg = "res/private/new_setting/icon_xdtzy_17.png"
+---local Slider_progress = GUI:Slider_Create(parent, "Slider_progress", 0, 0, barimg, pbarimg, nimg)
+---```
+---```result
+---e69f14c0fd486bfe6d4bff78191b7603
+---```
+function GUI:Slider_Create(parent, ID, x, y, barimg, pbarimg, nimg) end
+
+---创建圆形进度条
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* img 图片路径
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param img string
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local ui_img ="res/public/061101.JPG"
+---local heroProgress = GUI:ProgressTimer_Create(parent, "heroProgress", 100, 100, ui_img)
+---print("GUI:Slider_getPercent(widget)--------",type(heroProgress),heroProgress)
+---```
+---```result
+---c84790755024757c2f652653204e6fbd
+---```
+function GUI:ProgressTimer_Create(parent, ID, x, y, img) end
+
+---创建进度条
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* nimg 图片路径
+---* direction 方向：<br>0 从左到右<br>1 从右到左
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param nimg string
+---@param direction integer
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local imgBar ="res/public/061201.JPG"
+---local loadingBar = GUI:LoadingBar_Create(parent, "loadingBar", 0, 0, imgBar, 0)
+---print("GUI:LoadingBar_Create(parent, ID, x, y, nimg, direction)--------",type(loadingBar),loadingBar)
+---```
+---```result
+---a8672a26814db91f16f295ac8a75c21f
+---```
+function GUI:LoadingBar_Create(parent, ID, x, y, nimg, direction) end
+
+---创建特效
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* effecttype 0 特效<br>1 NPC<br>2 怪物<br>3 技能<br>4 人物<br>5 武器<br>6 翅膀<br>7 发型<br>8 盾牌
+---* effectid 特效id
+---* sex 性别(0 男 1 女)
+---* act 0 待机<br>1 走<br>2 攻击<br>3 施法 <br>4 死亡<br>5 跑步
+---* dir 方向
+---* speed 播放速度
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param effecttype integer
+---@param effectid integer
+---@param sex integer
+---@param act integer
+---@param dir integer
+---@param speed integer
+---@return table "成功时返回控件对象，失败时返回空"
+---```tips
+---1. 请勿自行给特效设置锚点
+---```
+---```lua
+---local sfx = GUI:Effect_Create(parent, "sfx", 0, 0, 0, 4004, 0, 0, 3, 1)
+---print("GUI:Effect_Create(parent, ID, x, y, effecttype, effectid, sex, act, dir, speed)--------",type(sfx),sfx)
+---```
+---```result
+---443305e2554e0c1f25c83080141d9504
+---```
+---```result
+---853d513bf09d150ee2d643ed959ceacf
+---```
+function GUI:Effect_Create(parent, ID, x, y, effecttype, effectid, sex, act, dir, speed) end
+
+---创建人物模型
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* sex 0 男性 1 女性
+---* feature 模型属性
+---* scale 缩放比例(0-1)
+---* useStaticScale 是否使用game_data配置staticSacle数据, 默认忽略
+---* job 职业id 012 战法道等新增职业
+---* ext_param 额外参数列表
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param sex integer
+---@param feature table
+---@param scale integer
+---@param useStaticScale boolean
+---@param job integer
+---@param ext_param table
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+----- feature 使用方法
+---！！除特效ID外 其余装备ID传入对应装备数据的Looks参数.
+---local feature= {}
+---feature.clothID -- 衣服
+---feature.weaponID -- 武器id
+---feature.headID -- 头盔id
+---feature.headEffectID -- 头盔特效id
+---feature.weaponEffectID -- 武器特效id
+---feature.clothEffectID -- 衣服特效id
+---feature.capID -- 斗笠id
+---feature.shieldID -- 盾牌id
+---feature.shieldEffectID -- 盾牌特效id
+---feature.tDressID -- 时装id
+---feature.tDressEffectID -- 时装特效id
+---feature.tWeaponID
+---feature.tWeaponEffectID
+---feature.capEffectID -- 斗笠特效id
+---feature.veilID -- 面巾id
+---feature.veilEffectID -- 面巾特效id
+---feature.showNodeModel  -- 是否显示裸模
+---feature.showHair  	 -- 是否显示头发
+---local UIModel = GUI:UIModel_Create(parent, "UIMODEL", 0, 0, 0, feature, nil)
+---```
+function GUI:UIModel_Create(parent, ID, x, y, sex, feature, scale, useStaticScale, job, ext_param) end
+
+---创建层容器
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* width 宽度
+---* height 长度
+---* isClip 是否裁切
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@param isClip boolean
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local layout = GUI:Layout_Create(parent, "layout", 0, 0, 100, 100, false)
+---```
+function GUI:Layout_Create(parent, ID, x, y, width, height, isClip) end
+
+---创建列表容器(TableView)
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* width 容器宽度
+---* height 容器高度
+---* direction 1：垂直; 2：水平
+---* cellWid 单个cell 宽
+---* cellHei 单个cell 高
+---* num 需创建cell个数
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@param direction integer
+---@param cellWid integer
+---@param cellHei integer
+---@param num integer
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local winWidth = 900
+---local winHeight = 600
+---local wnd = GUI:Win_Create("Win_1", 0, 0, winWidth, winHeight)
+---local tableView = GUI:TableView_Create(wnd, "TABLEVIEW", 200, 100, 600, 400, 1, 600, 40, 200)
+---```
+---```result
+---4510bb3647357bc67d01465c89a5d948
+---```
+function GUI:TableView_Create(parent, ID, x, y, width, height, direction, cellWid, cellHei, num) end
+
+---创建滚动容器
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* width 宽度
+---* height 高度
+---* direction 1：垂直; 2：水平
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@param direction integer
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local scrollView = GUI:ScrollView_Create(parent, "scrollView", 0, 0, 300, 500, 1)
+---```
+---```result
+---fb6d7d86eb287eff21dff90617774570
+---```
+function GUI:ScrollView_Create(parent, ID, x, y, width, height, direction) end
+
+---创建翻页容器
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* width 宽度
+---* height 高度
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local pageView = GUI:PageView_Create(parent, "pageView", 200,0, 300, 500, 1)
+---print("GUI:PageView_Create----------",type(pageView),pageView)
+---```
+---```result
+---e6bce0a433c106a480b44879ecc74e89
+---```
+---```result
+---c594d768dd8b49b449220f24f158cf98
+---```
+function GUI:PageView_Create(parent, ID, x, y, width, height) end
+
+---创建滚动容器子节点
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* w 宽度
+---* h 高度
+---* createCB 创建子节点内容回调 [函数返回 widget]
+---* activeCB 判断是否需要激活/创建 [函数返回 boolean值]
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param w integer
+---@param h integer
+---@param createCB function
+---@param activeCB function
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local listviewCells = GUI:ListView_Create(parent, "listviewCells", 200, 80, 587, 200, 1)
+---for i = 1, 10 do
+---    local quickCell=GUI:QuickCell_Create(listviewCells, "QuickCell_Create"..i, 0, 0, 587, 200,  function(quickParent)
+---        local item = GUI:Layout_Create(quickParent, "cell_", 0, 0, 571, 70)
+---        -- 图标
+---        local itemIcon = GUI:Image_Create(item, "item_icon", 80, 35, "res/01/010001.png")
+---        GUI:setAnchorPoint(itemIcon, 0.5, 0.5)
+---        -- name
+---        local itemDesc = GUI:Text_Create(item, "item_name", 120, 40, 20, "#D6C6AD", "name.."..i)
+---
+---
+---        -- tips
+---        local itemDesc = GUI:Text_Create(item, "item_desc", 120, 15, 16, "#D6C6AD", "tips")
+---
+---
+---        -- 分割线
+---        local Image_line = GUI:Image_Create(item, "item_line", 0, 0, "res/buff/bg_buffzy_02.png")
+---        GUI:setAnchorPoint(Image_line, 0.5, 0)
+---        GUI:setPosition(Image_line, 571/2, 0)
+---
+---
+---        return item
+---    end)
+---    print("GUI:QuickCell_Create"..i.."----------",type(quickCell),quickCell)
+---
+---
+---end
+---```
+---```result
+---eff08c0fff899aefe060746d92fe4a8e
+---```
+function GUI:QuickCell_Create(parent, ID, x, y, w, h, createCB, activeCB) end
+
+---创建序列帧动画
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* prefix 前缀
+---* suffix 后缀
+---* beginframe 起始帧, 默认1
+---* finishframe 结束帧
+---* ext 附加参数{<br>speed=播放速度(毫秒),<br>count=图片数量,<br>loop=播放次数(-1=循环),<br> finishhide=播放结束是否隐藏(1=隐藏),<br>callback=播放结束回调}
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param prefix string
+---@param suffix string
+---@param beginframe integer
+---@param finishframe integer
+---@param ext table
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local ext = {
+---    count = 10,
+---    speed = 100,
+---    loop = 1,
+---    finishhide = 1
+---}
+---local frames = GUI:Frames_Create(wnd, "Frames_1", 200, 200, "res/public/word_fubentg_", ".png", 1, 10, ext)
+---```
+---```result
+---8097c8e31b883e462b8fa3ea0ac1c069
+---```
+function GUI:Frames_Create(parent, ID, x, y, prefix, suffix, beginframe, finishframe, ext) end
+
+---创建粒子特效
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* res 粒子特效资源路径 plist文件
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param res string
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local widget = GUI:ParticleEffect_Create(GUI:Attach_LeftBottom(), "TT", 568, 320, "res/private/particles/petal_1.plist")
+---GUI:ParticleEffect_setDuration(widget, -1)
+---GUI:ParticleEffect_setTotalParticles(widget, 999)
+---```
+---```result
+---d2e640e944fd7ad93336e5fa4b2f5606
+---```
+function GUI:ParticleEffect_Create(parent, ID, x, y, res) end
+
+---创建骨骼动画
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* jsonPath json文件路径
+---* atlasPath atlas文件路径
+---* trackIndex 索引值
+---* name 动画名
+---* loop 动画是否循环
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param jsonPath string
+---@param atlasPath string
+---@param trackIndex integer
+---@param name string
+---@param loop boolean
+---@return table "成功时返回控件对象，失败时返回空"
+---```tips
+---1. 版本：3.8.75
+---```
+---```lua
+---local ajson = "res/custom/examples/dragon/export/dragon-ess.json"
+---local aatlas = "res/custom/examples/dragon/export/dragon.atlas"
+---local SpineAnim = GUI:SpineAnim_Create(Hand, "dragon_b", 150, 150, ajson, aatlas, 1, "flying", true)
+---GUI:setScale(SpineAnim, 0.3)
+---```
+---```result
+---dbe5a785e49a251eb1cad2f1ba14a758
+---```
+function GUI:SpineAnim_Create(parent, ID, x, y, jsonPath, atlasPath, trackIndex, name, loop) end
+
+---创建拖拽容器
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* width 宽
+---* height 高
+---* from 控件来自(界面位置) 官方默认的可参照GUIDefine.ItemFrom, <br>自定义类型的示例 : <br>`GUIDefine.ItemFrom.xxx` <br>[xxx: 自定义类型名]
+---* ext 额外参数<br>beginMoveCB : 开始移动回调 <br>endMoveCB : 结束移动回调<br>cancelMoveCB : 取消移动回调 <br>equipPos: 放置装备的装备位置【来源 <br>`GUIDefine.ItemFrom.PALYER_EQUIP` 时生效】<br>pcDoubleCB : pc双击回调 <br> mouseScrollCB: 鼠标滚轮回调
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@param from integer
+---@param ext table
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local bg = GUI:Image_Create(GUI:Attach_LeftBottom(), "bg_TT", 400, 300, "res/public/btn_npcsm_01.png")
+---local function beginMoveCallBack(node)
+---GUI:setVisible(node, false)
+---end
+---local function endMoveCallBack(node)
+---GUI:setVisible(node, true)
+---end
+---local function cancelMoveCallBack(node)
+---GUI:setVisible(node, true)
+---end
+---local moveWidget = GUI:MoveWidget_Create(bg, "moveWidget", 35, 35, 70, 70, GUIDefine.ItemFrom.PALYER_EQUIP, {equipPos = 30, beginMoveCB = beginMoveCallBack, cancelMoveCB = cancelMoveCallBack, endMoveCB = endMoveCallBack})
+---local itemData = SL:Get_GAME_DATA(30)
+---if itemData then
+---    local item = GUI:ItemShow_Create(moveWidget, "equipItem", 35, 35, {index = itemData.Index, itemData = itemData, look = true})
+---    GUI:ItemShow_setItemTouchSwallow(item, false)
+---    GUI:setAnchorPoint(item, 0.5, 0.5)
+---end
+----- 穿戴触发
+---local function takeOnEquip(data)
+---if data.isSuccess and data.pos == 30 then
+---    GUI:removeAllChildren(moveWidget)
+---    GUI:setVisible(moveWidget, true)
+---    local itemData = SL:Get_GAME_DATA(30)
+---    if itemData then
+---        local item = GUI:ItemShow_Create(moveWidget, "equipItem", 35, 35, {index = itemData.Index, itemData=itemData, look = true})
+---        GUI:ItemShow_setItemTouchSwallow(item, false)
+---        GUI:setAnchorPoint(item, 0.5, 0.5)
+---    end
+---end
+---end
+----- 脱下触发
+---local function takeOffEquip(data)
+---if data.isSuccess and data.pos == 30 then
+---    GUI:removeAllChildren(moveWidget)
+---    GUI:setVisible(moveWidget, true)
+---end
+---end
+---
+---SL:RegisterLUAEvent(LUA_EVENT_TAKE_ON_EQUIP, "TESTMove", takeOnEquip)
+---SL:RegisterLUAEvent(LUA_EVENT_TAKE_OFF_EQUIP, "TESTMove", takeOffEquip)
+---```
+---```result
+---fc92925630e225c723720e65c7f942c8
+---```
+function GUI:MoveWidget_Create(parent, ID, x, y, width, height, from, ext) end
+
+---创建刮图
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* showImg 展示图片资源
+---* maskImg 遮罩图片资源
+---* clearHei 刮除高度, 默认16
+---* moveTime 刮除时间, 单位: 秒
+---* beginTime 开始点击到结束触发间隔, 单位: 秒
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param showImg string
+---@param maskImg string
+---@param clearHei integer
+---@param moveTime integer
+---@param beginTime integer
+---@return table "成功时返回控件对象，失败时返回空  ------------"
+---```lua
+----- 刮图两秒 自动展示
+---local TT = GUI:ScrapePic_Create(GUI:Attach_LeftBottom(), "ScrapePic", 250, 200, "res/public/word_fubentg_11.png", "res/public/mask_1.png", 18, 2, 5, function()
+---    SL:Print("刮图完毕|||")
+---end)
+---```
+---```result
+---c340442cb9087a779818a026f6f912c3
+---```
+---```result
+---2a2d03bf50e9fcacf8d8056d572ad3b8
+---```
+function GUI:ScrapePic_Create(parent, ID, x, y, showImg, maskImg, clearHei, moveTime, beginTime, callback) end
+
+---创建旋转容器
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* width 宽度
+---* height 高度
+---* scrollGap 滑动间隙, 默认100
+---* param 子节点参数, 参考如下
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@param scrollGap integer
+---@param param table
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local param = {
+---    [1] = {scale = 0.4, img = "res/public/word_fubentg_1.png"},
+---    [2] = {scale = 0.6, img = "res/public/word_fubentg_2.png"},
+---    [3] = {scale = 0.8, img = "res/public/word_fubentg_3.png"},
+---    [4] = {scale = 1.0, img = "res/public/word_fubentg_4.png"},
+---    [5] = {scale = 0.8, img = "res/public/word_fubentg_5.png"},
+---    [6] = {scale = 0.6, img = "res/public/word_fubentg_6.png"},
+---    [7] = {scale = 0.4, img = "res/public/word_fubentg_7.png"},
+---}
+---local view = GUI:RotateView_Create(GUI:Attach_LeftBottom(), "rotateView_1", 500, 320, 1000, 500, 100, param)
+---print("GUI:RotateView_Create------",type(view),view)
+---```
+---```result
+---b23a0daf01096cc9a9e17f766ac8053d
+---```
+---```result
+---4d60dda6d0642a6b87c519ac6b7bb815
+---```
+function GUI:RotateView_Create(parent, ID, x, y, width, height, scrollGap, param) end
+
+---创建装备框
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* pos 装备装戴位置
+---* isHero 是否英雄装备
+---* data 额外参数
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param pos integer
+---@param isHero boolean
+---@param data table
+---@return table "成功时返回控件对象，失败时返回空"
+---```result
+---f73d85167d8ded5fe965e68841d3053a
+---```
+function GUI:EquipShow_Create(parent, ID, x, y, pos, isHero, data) end
+
+---创建渐变字文本
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* size 渐变字大小
+---* txt 渐变字文本内容<br>**禁止传入空字符串**
+---* color1 渐变颜色1
+---* color2 渐变颜色2
+---* param1 渐变参数（param1，param2组合<br>1，0为横向渐变<br>0，1为纵向渐变）
+---* param2 渐变参数（param1，param2组合<br>1，0为横向渐变<br>0，1为纵向渐变）
+---* fontPath 字体文件路径<br>例: `fonts/font.ttf`
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param size integer
+---@param txt string
+---@param color1 string
+---@param color2 string
+---@param param1 integer
+---@param param2 integer
+---@param fontPath string
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local txt = GUI:GradientColorText_Create(layer, "shwha", 200, 200, 16, "啊啊啊啊啊", "#FF0000", "#0F0000", 1, 0)
+---GUI:GradientColorText_setString(txt, "1, 0  棍棍尴尴尬尬哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈")
+---GUI:GradientColorText_setColor(txt, "#00FF00", "#FFF000")
+---
+---local txt = GUI:GradientColorText_Create(layer, "shwhaad", 200, 300, 16, "啊啊啊啊啊", "#FF0000", "#0F0000", 0, 1)
+---GUI:GradientColorText_setString(txt, "0, 1  棍棍尴尴尬尬哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈")
+---GUI:GradientColorText_setColor(txt, "#00FF00", "#FFF000")
+---```
+---```result
+---9ab9737d43b575d3090d329a580f87c4
+---```
+---```result
+---5c62cd386194178034114d9000804a3f
+---```
+function GUI:GradientColorText_Create(parent, ID, x, y, size, txt, color1, color2, param1, param2, fontPath) end
+
+---创建列表容器(ListView)
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* width 容器宽度
+---* height 容器高度
+---* direction 1：垂直; 2：水平
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@param direction integer
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+----- 创建列表容器
+---local listView = GUI:ListView_Create(parent, "listView", 350, 200, 400, 200, 1)
+---GUI:Layout_debug(listView)
+---
+----- 设置列表容器对齐方式
+---GUI:ListView_setGravity(listView, 2)
+----- 设置列表容器间隔
+---GUI:ListView_setItemsMargin(listView, 5)
+---
+---for i = 1, 10, 1 do
+---    local btn = GUI:Button_Create(listView, "btn" .. i, 0, 0, "res/public/00000361.png")
+---end
+---```
+function GUI:ListView_Create(parent, ID, x, y, width, height, direction) end
+
+---创建视频播放器
+---* parent 父节点对象
+---* ID 唯一ID
+---* x 位置 横坐标
+---* y 位置 纵坐标
+---* width 容器宽度
+---* height 容器高度
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@return table "成功时返回控件对象，失败时返回空"
+---```lua
+---local vedioParent = GUI:Win_Create("testWin", 0, 0, 0, 0, false, false, true, true)
+---
+---
+---local vedioWidget=GUI:VideoPlayer_Create(vedioParent, "TestVedio", 500, 300, 500, 500)
+---GUI:VideoPlayer_setFileName(vedioWidget, "res/03/testVedio.mp4")
+---GUI:VideoPlayer_play(vedioWidget)
+---GUI:setContentSize(vedioWidget,600,600)
+---
+---
+---local Button_qp = GUI:Button_Create(vedioWidget, "Button_qp", 100.00, 42.00, "res/public/1900000652.png")
+---GUI:Button_setTitleText(Button_qp, "全屏")
+---GUI:addOnClickEvent(Button_qp, function ()
+---    GUI:VideoPlayer_setFullScreenEnabled(vedioWidget,true)
+---end)
+---
+---
+---local Button_bf = GUI:Button_Create(vedioWidget, "Button_bf", 200.00, 42.00, "res/public/1900000652.png")
+---GUI:Button_setTitleText(Button_bf, "播放")
+---GUI:addOnClickEvent(Button_bf, function ()
+---    GUI:VideoPlayer_play(vedioWidget)
+---end)
+---
+---
+---local Button_tz = GUI:Button_Create(vedioWidget, "Button_tz", 300.00, 42.00, "res/public/1900000652.png")
+---GUI:Button_setTitleText(Button_tz, "停止")
+---GUI:addOnClickEvent(Button_tz, function ()
+---    GUI:VideoPlayer_stop(vedioWidget)
+---    GUI:removeAllChildren(vedioWidget)
+---    GUI:Win_Close(vedioParent)
+---end)
+---
+---
+---local Button_zt = GUI:Button_Create(vedioWidget, "Button_zt", 400.00, 42.00, "res/public/1900000652.png")
+---GUI:Button_setTitleText(Button_zt, "赞停")
+---GUI:addOnClickEvent(Button_zt, function ()
+---    GUI:VideoPlayer_pause(vedioWidget)
+---end)
+---
+---
+---local Button_rs = GUI:Button_Create(vedioWidget, "Button_rs", 500.00, 42.00, "res/public/1900000652.png")
+---GUI:Button_setTitleText(Button_rs, "恢复")
+---GUI:addOnClickEvent(Button_rs, function ()
+---    GUI:VideoPlayer_resume(vedioWidget)
+---end)
+---
+---
+---GUI:VideoPlayer_addEventListener(vedioWidget, function (_,eventType)
+---    print("---------------------------eventType:",eventType)
+---end)
+---```
+---```result
+---45a8e9a68885643beae61da2a74d319a
+---```
+function GUI:VideoPlayer_Create(parent, ID, x, y, width, height) end
+
+---创建红点
+---* parent 父对象
+---* ID 控件id
+---* x x坐标
+---* y y坐标
+---* type 0: 图片 1: 特效
+---* param 图片路径/特效id<br>type=参数时默认为F6设置; type=1 时参数必填
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param type integer
+---@param param string
+---@return table "红点控件"
+---```lua
+---local widget = GUI:RedDot_Create(parent, name, x, y, type, param)
+---if widget then
+---    -- !! 绑定条件必须设定红点唯一ID
+---    GUI:RedDot_setGID(widget, conditionRedID)
+---    -- 绑定条件表条件ID
+---    GUI:RedDot_setBindConditionID(widget, conditionID)
+---end
+---```
+function GUI:RedDot_Create(parent, ID, x, y, type, param) end
+
+---创建消耗组件
+---* parent 父控件对象
+---* ID 控件ID
+---* x 控件位置的横坐标
+---* y 控件位置的纵坐标
+---* data 消耗组件详细参数
+---* itemId 物品Index
+---* itemCount 需要物品数量
+---* itemScale item缩放比例，默认1.0
+---* titleText 标题文本
+---* fontSize 字体大小，默认16
+---* simplenum 1: 简化数字显示
+---@param parent table
+---@param ID string
+---@param x integer
+---@param y integer
+---@param data table
+---@return table "成功时返回控件对象，失败时返回空 "
+---```tips
+---data参数详细说明:
+---参数名:itemId; 类型:integer; 说明:物品Index
+---参数名:itemCount; 类型:integer; 说明:需要物品数量
+---参数名:itemScale; 类型:number; 说明:item缩放比例，默认1.0
+---参数名:titleText; 类型:string; 说明:标题文本
+---参数名:fontSize; 类型:integer; 说明:字体大小，默认16
+---参数名:simplenum; 类型:integer; 说明:1: 简化数字显示
+---```
+---```lua
+---local costData = {
+---    itemId = 1,
+---    itemCount = 100,
+---    itemScale = 0.8,
+---    titleText = "消耗材料",
+---    fontSize = 16,
+---    simplenum = 1
+---}
+---local costItem = GUI:CostItem_Create(testBtn, "costItem1", 100, 100, costData)
+---```
+---```result
+---2126a3e9b56d3ce22ba1fd031830c740
+---```
+function GUI:CostItem_Create(parent, ID, x, y, data) end
